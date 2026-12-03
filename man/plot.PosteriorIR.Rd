@@ -32,7 +32,9 @@ number of draws. With one draw, both bounds equal the draw.}
 
 \item{col}{a colour of the plot line and the ribbon}
 
-\item{main}{an alternative main title for the plot}
+\item{main}{an alternative main title for the plot. Defaults to 
+\code{"Cumulative Impulse Responses"} for cumulative impulse responses 
+computed with \code{cumulative = TRUE} and \code{"Impulse Responses"} otherwise.}
 
 \item{xlab}{an alternative x-axis label for the plot}
 
