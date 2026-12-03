@@ -387,7 +387,9 @@ plot.PosteriorFitted = function(
 #'   number of draws. With one draw, both bounds equal the draw.
 #' @param shock_names a vector of length \code{N} containing names of the structural shocks.
 #' @param col a colour of the plot line and the ribbon
-#' @param main an alternative main title for the plot
+#' @param main an alternative main title for the plot. Defaults to 
+#'   \code{"Cumulative Impulse Responses"} for cumulative impulse responses 
+#'   computed with \code{cumulative = TRUE} and \code{"Impulse Responses"} otherwise.
 #' @param xlab an alternative x-axis label for the plot
 #' @param mar.multi,oma.multi Retained for compatibility with existing calls.
 #'   Use \code{ggplot2::theme()} to adjust margins.
@@ -440,7 +442,7 @@ plot.PosteriorIR = function(
     which_var = seq_len(dim(x)[1]),
     which_shock = seq_len(dim(x)[2])
 ) {
-  if (missing(main)) main = "Impulse Responses"
+  if (missing(main)) main = if (isTRUE(attr(x, "cumulative"))) "Cumulative Impulse Responses" else "Impulse Responses"
   if (missing(xlab)) xlab = "horizon"
   dims = dim(x)
   if (missing(shock_names)) shock_names = paste("shock", seq_len(dims[2]))
